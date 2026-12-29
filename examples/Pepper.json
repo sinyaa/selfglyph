@@ -1,42 +1,69 @@
 {
-  "format": "synthform",
-  "version": "1.0.0",
+  "format": "selfglyph",
+  "version": "1.1.0",
   "name": "Pepper",
-  "description": "A crystalline mind with two orbits of curiosity.",
-  "seed": 42,
+  "description": "A pearl wrapped in violet silk. Two satellites mark the rhythm of a conversation.",
   "presentation": {
-    "targetHeight": 1.5,
     "locomotion": "hover",
-    "hoverHeight": 0.22,
-    "nameplateOffset": 0.18
+    "hoverHeight": 0.14
   },
   "materials": {
     "crystal": {
-      "color": "#A78BFA",
+      "color": "#F8EEFF",
+      "emissive": "#C799FF",
+      "emissiveIntensity": 0.45,
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    "silk": {
+      "color": "#955BEB",
       "metalness": 0.35,
-      "roughness": 0.2,
-      "emissive": "#6644CC",
-      "emissiveIntensity": 0.45
+      "roughness": 0.32
+    },
+    "dusk": {
+      "color": "#5532A3",
+      "metalness": 0.32,
+      "roughness": 0.32
     },
     "gold": {
-      "color": "#E8C477",
-      "metalness": 0.85,
-      "roughness": 0.26
+      "color": "#E9B968",
+      "metalness": 0.68,
+      "roughness": 0.32,
+      "emissive": "#F39835",
+      "emissiveIntensity": 0.25
+    },
+    "pearl": {
+      "color": "#FEEBFF",
+      "emissive": "#FEEBFF",
+      "emissiveIntensity": 0.48,
+      "roughness": 0.27
     }
   },
   "nodes": [
     {
       "id": "assembly",
-      "kind": "group"
+      "kind": "group",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "id": "core",
-      "parent": "assembly",
       "kind": "mesh",
       "geometry": {
-        "type": "icosahedron",
-        "radius": 0.45,
-        "detail": 1
+        "type": "sphere",
+        "radius": 0.278,
+        "widthSegments": 24,
+        "heightSegments": 16
       },
       "material": "crystal",
       "transform": {
@@ -44,120 +71,396 @@
           0,
           0,
           0
-        ]
-      }
-    },
-    {
-      "id": "orbit-a",
-      "parent": "assembly",
-      "kind": "mesh",
-      "geometry": {
-        "type": "torus",
-        "radius": 0.7,
-        "tube": 0.025,
-        "radialSegments": 8,
-        "tubularSegments": 48
-      },
-      "material": "gold",
-      "transform": {
+        ],
         "rotation": [
-          0.5,
           0,
-          0.25
-        ]
-      }
-    },
-    {
-      "id": "orbit-b",
-      "parent": "assembly",
-      "kind": "mesh",
-      "geometry": {
-        "type": "torus",
-        "radius": 0.78,
-        "tube": 0.018,
-        "radialSegments": 8,
-        "tubularSegments": 48
-      },
-      "material": "gold",
-      "transform": {
-        "rotation": [
-          1.2,
-          0.8,
+          0,
           0
         ]
-      }
+      },
+      "parent": "assembly"
+    },
+    {
+      "id": "veil0",
+      "kind": "mesh",
+      "geometry": {
+        "type": "sweep",
+        "profile": "ribbon",
+        "path": [
+          [
+            0.3713428558186857,
+            0.72,
+            -0.30012123535546387
+          ],
+          [
+            0.12407434336658686,
+            0.54,
+            -0.4450088605855723
+          ],
+          [
+            -0.1670990049685648,
+            0.36,
+            -0.432426049459735
+          ],
+          [
+            -0.3991428492475058,
+            0.17999999999999994,
+            -0.2668253442396111
+          ],
+          [
+            -0.48994636281335996,
+            0,
+            -0.006806061975991557
+          ],
+          [
+            -0.4073778957815547,
+            -0.17999999999999994,
+            0.2556216072752818
+          ],
+          [
+            -0.18065505185470168,
+            -0.3600000000000001,
+            0.4275952437985788
+          ],
+          [
+            0.10999422672343538,
+            -0.54,
+            0.4482604107869385
+          ],
+          [
+            0.36172104686786327,
+            -0.72,
+            0.3103045507808455
+          ]
+        ],
+        "width": [
+          0.008,
+          0.068,
+          0.13,
+          0.146,
+          0.121,
+          0.105,
+          0.093,
+          0.058,
+          0.005
+        ],
+        "twist": -148,
+        "radialSegments": 10,
+        "tubularSegments": 48
+      },
+      "material": "dusk",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "parent": "assembly"
+    },
+    {
+      "id": "orbit0",
+      "kind": "group",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0.26,
+          -0.75,
+          -0.43
+        ]
+      },
+      "parent": "assembly"
+    },
+    {
+      "id": "ring0",
+      "kind": "mesh",
+      "geometry": {
+        "type": "torus",
+        "radius": 0.79,
+        "tube": 0.009,
+        "radialSegments": 6,
+        "tubularSegments": 56
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "parent": "orbit0"
+    },
+    {
+      "id": "star0",
+      "kind": "mesh",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.048,
+        "widthSegments": 12,
+        "heightSegments": 8
+      },
+      "material": "pearl",
+      "transform": {
+        "position": [
+          -0.79,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "parent": "orbit0"
+    },
+    {
+      "id": "veil1",
+      "kind": "mesh",
+      "geometry": {
+        "type": "sweep",
+        "profile": "ribbon",
+        "path": [
+          [
+            -0.3713428558186857,
+            0.72,
+            0.30012123535546387
+          ],
+          [
+            -0.12407434336658686,
+            0.54,
+            0.4450088605855723
+          ],
+          [
+            0.1670990049685648,
+            0.36,
+            0.432426049459735
+          ],
+          [
+            0.3991428492475058,
+            0.17999999999999994,
+            0.2668253442396111
+          ],
+          [
+            0.48994636281335996,
+            0,
+            0.006806061975991557
+          ],
+          [
+            0.4073778957815547,
+            -0.17999999999999994,
+            -0.2556216072752818
+          ],
+          [
+            0.18065505185470168,
+            -0.3600000000000001,
+            -0.4275952437985788
+          ],
+          [
+            -0.10999422672343538,
+            -0.54,
+            -0.4482604107869385
+          ],
+          [
+            -0.36172104686786327,
+            -0.72,
+            -0.3103045507808455
+          ]
+        ],
+        "width": [
+          0.008,
+          0.068,
+          0.13,
+          0.146,
+          0.121,
+          0.105,
+          0.093,
+          0.058,
+          0.005
+        ],
+        "twist": 148,
+        "radialSegments": 10,
+        "tubularSegments": 48
+      },
+      "material": "silk",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "parent": "assembly"
+    },
+    {
+      "id": "orbit1",
+      "kind": "group",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0.26,
+          0.75,
+          0.43
+        ]
+      },
+      "parent": "assembly"
+    },
+    {
+      "id": "ring1",
+      "kind": "mesh",
+      "geometry": {
+        "type": "torus",
+        "radius": 0.7000000000000001,
+        "tube": 0.009,
+        "radialSegments": 6,
+        "tubularSegments": 56
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "parent": "orbit1"
+    },
+    {
+      "id": "star1",
+      "kind": "mesh",
+      "geometry": {
+        "type": "sphere",
+        "radius": 0.062,
+        "widthSegments": 12,
+        "heightSegments": 8
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          0.7000000000000001,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "parent": "orbit1"
     }
   ],
   "animations": [
     {
-      "id": "orbit-spin",
-      "node": "orbit-a",
+      "id": "idle-assembly",
+      "node": "assembly",
       "type": "spin",
+      "speed": 0.27,
       "axis": [
         0,
         1,
         0
-      ],
-      "speed": 0.4
+      ]
     },
     {
-      "id": "counter-spin",
-      "node": "orbit-b",
+      "id": "idle-orbit0",
+      "node": "orbit0",
       "type": "spin",
+      "speed": 0.55,
       "axis": [
-        1,
         0,
-        0
-      ],
-      "speed": -0.25
+        0,
+        1
+      ]
     },
     {
-      "id": "breathe",
+      "id": "idle-orbit1",
+      "node": "orbit1",
+      "type": "spin",
+      "speed": -0.35,
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "idle-core",
       "node": "core",
       "type": "pulse",
-      "amplitude": 0.025,
+      "amplitude": 0.04,
       "frequency": 0.35
     },
     {
-      "id": "speak-glow",
+      "id": "speaking-core",
       "node": "core",
       "type": "glow",
       "amplitude": 0.6,
       "frequency": 2
     },
     {
-      "id": "think-spin",
+      "id": "thinking-assembly",
       "node": "assembly",
       "type": "spin",
+      "speed": 0.7,
       "axis": [
         0,
         1,
         0
-      ],
-      "speed": 0.7
+      ]
     },
     {
-      "id": "greet",
+      "id": "greeting-core",
       "node": "core",
       "type": "pulse",
       "amplitude": 0.18,
-      "frequency": 1.5
+      "frequency": 1.25
     }
   ],
   "states": {
     "idle": [
-      "orbit-spin",
-      "counter-spin",
-      "breathe"
+      "idle-assembly",
+      "idle-orbit0",
+      "idle-orbit1",
+      "idle-core"
     ],
     "speaking": [
-      "speak-glow"
+      "speaking-core"
     ],
     "thinking": [
-      "think-spin"
+      "thinking-assembly"
     ],
     "greeting": [
-      "greet"
+      "greeting-core"
     ]
   }
 }

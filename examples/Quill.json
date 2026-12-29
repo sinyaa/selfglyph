@@ -1,6 +1,6 @@
 {
   "format": "selfglyph",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Quill",
   "description": "A traveling ledger. The binding keeps time while the pages answer.",
   "presentation": {
@@ -81,7 +81,11 @@
         "type": "box",
         "width": 0.78,
         "height": 1.06,
-        "depth": 0.08
+        "depth": 0.08,
+        "bevel": {
+          "radius": 0.024,
+          "segments": 2
+        }
       },
       "material": "ink",
       "transform": {
@@ -335,7 +339,11 @@
         "type": "box",
         "width": 0.78,
         "height": 1.06,
-        "depth": 0.08
+        "depth": 0.08,
+        "bevel": {
+          "radius": 0.024,
+          "segments": 2
+        }
       },
       "material": "ink",
       "transform": {

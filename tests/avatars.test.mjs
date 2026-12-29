@@ -41,8 +41,9 @@ test('structural, graph, polygon and mesh errors',()=>{
   }
   assert.equal(validateAvatar(Pepper,{profile:{triangles:100}}).errors[0].code,'GEOMETRY_BUDGET_EXCEEDED')
   const repeat=structuredClone(Pepper)
-  repeat.nodes[2].geometry={type:'torus',radius:1,tube:.1,tubularSegments:128,radialSegments:64}
-  repeat.nodes[3].geometry=repeat.nodes[2].geometry
+  const rings=repeat.nodes.filter(n=>n.geometry?.type==='torus')
+  rings[0].geometry={type:'torus',radius:1,tube:.1,tubularSegments:128,radialSegments:64}
+  rings[1].geometry=rings[0].geometry
   assert.equal(validateAvatar(repeat).errors[0].code,'GEOMETRY_BUDGET_EXCEEDED')
   for(const v of [' '.repeat(131073),'['.repeat(2000)+']'.repeat(2000),'{"__proto__":{"polluted":true}}',
     {...Pepper,nodes:Array(100000)},null,42,{},JSON.parse('{"constructor":{}}')])assert.equal(validateAvatar(v).ok,false)

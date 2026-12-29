@@ -1,6 +1,6 @@
 {
   "format": "selfglyph",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Meridian",
   "description": "A brass navigational instrument guided by an internal tide.",
   "presentation": {
@@ -154,9 +154,10 @@
       "id": "lens",
       "kind": "mesh",
       "geometry": {
-        "type": "icosahedron",
+        "type": "sphere",
         "radius": 0.155,
-        "detail": 1
+        "widthSegments": 12,
+        "heightSegments": 8
       },
       "material": "jade",
       "transform": {

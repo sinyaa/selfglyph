@@ -1,7 +1,54 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/sinyaa/selfglyph/v1.0.0/packages/core/schema.json",
-  "title": "Selfglyph avatar 1.0.0",
+  "$id": "https://raw.githubusercontent.com/sinyaa/selfglyph/v1.1.0/packages/core/schema.json",
+  "title": "Selfglyph avatar 1.1.0",
+  "if": {
+    "properties": {
+      "version": {
+        "const": "1.0.0"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "presentation": {
+        "properties": {
+          "lod": false
+        }
+      },
+      "nodes": {
+        "items": {
+          "properties": {
+            "geometry": {
+              "properties": {
+                "type": {
+                  "not": {
+                    "enum": [
+                      "sweep",
+                      "subdivision",
+                      "metaball"
+                    ]
+                  }
+                },
+                "bevel": false
+              }
+            }
+          }
+        }
+      },
+      "animations": {
+        "items": {
+          "properties": {
+            "type": {
+              "not": {
+                "const": "deform"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "type": "object",
   "properties": {
     "format": {
@@ -11,7 +58,10 @@
       ]
     },
     "version": {
-      "const": "1.0.0"
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
     },
     "name": {
       "type": "string",
@@ -34,6 +84,26 @@
     "presentation": {
       "type": "object",
       "properties": {
+        "lod": {
+          "type": "object",
+          "properties": {
+            "medium": {
+              "type": "integer",
+              "minimum": 128,
+              "maximum": 8000
+            },
+            "low": {
+              "type": "integer",
+              "minimum": 128,
+              "maximum": 2000
+            }
+          },
+          "required": [
+            "medium",
+            "low"
+          ],
+          "additionalProperties": false
+        },
         "targetHeight": {
           "type": "number",
           "minimum": 0.2,
@@ -320,6 +390,26 @@
                         "type": "number",
                         "minimum": 0.001,
                         "maximum": 10
+                      },
+                      "bevel": {
+                        "type": "object",
+                        "properties": {
+                          "radius": {
+                            "type": "number",
+                            "minimum": 0.001,
+                            "maximum": 10
+                          },
+                          "segments": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 6,
+                            "default": 3
+                          }
+                        },
+                        "required": [
+                          "radius"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -621,12 +711,208 @@
                         "type": "number",
                         "minimum": 0.001,
                         "maximum": 10
+                      },
+                      "bevel": {
+                        "type": "object",
+                        "properties": {
+                          "radius": {
+                            "type": "number",
+                            "minimum": 0.001,
+                            "maximum": 10
+                          },
+                          "segments": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 6,
+                            "default": 3
+                          }
+                        },
+                        "required": [
+                          "radius"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "required": [
                       "type",
                       "points",
                       "depth"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "const": "sweep"
+                      },
+                      "profile": {
+                        "enum": [
+                          "ellipse",
+                          "ribbon",
+                          "circle"
+                        ],
+                        "default": "ellipse"
+                      },
+                      "path": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": -10,
+                            "maximum": 10
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        "minItems": 2,
+                        "maxItems": 64
+                      },
+                      "width": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0.001,
+                          "maximum": 10
+                        },
+                        "minItems": 2,
+                        "maxItems": 64
+                      },
+                      "thickness": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0.001,
+                          "maximum": 10
+                        },
+                        "minItems": 2,
+                        "maxItems": 64
+                      },
+                      "twist": {
+                        "type": "number",
+                        "minimum": -1080,
+                        "maximum": 1080,
+                        "default": 0
+                      },
+                      "smoothness": {
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high"
+                        ],
+                        "default": "medium"
+                      },
+                      "radialSegments": {
+                        "type": "integer",
+                        "minimum": 4,
+                        "maximum": 32
+                      },
+                      "tubularSegments": {
+                        "type": "integer",
+                        "minimum": 4,
+                        "maximum": 128
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "path",
+                      "width"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "const": "metaball"
+                      },
+                      "balls": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "center": {
+                              "type": "array",
+                              "items": {
+                                "type": "number",
+                                "minimum": -10,
+                                "maximum": 10
+                              },
+                              "minItems": 3,
+                              "maxItems": 3
+                            },
+                            "radius": {
+                              "type": "number",
+                              "minimum": 0.01,
+                              "maximum": 5
+                            }
+                          },
+                          "required": [
+                            "center",
+                            "radius"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 1,
+                        "maxItems": 12
+                      },
+                      "blend": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "default": 0.4
+                      },
+                      "resolution": {
+                        "type": "integer",
+                        "minimum": 8,
+                        "maximum": 24,
+                        "default": 16
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "balls"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "const": "subdivision"
+                      },
+                      "positions": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": -10,
+                          "maximum": 10
+                        },
+                        "minItems": 9,
+                        "maxItems": 60000
+                      },
+                      "indices": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 19999
+                        },
+                        "minItems": 3,
+                        "maxItems": 60000
+                      },
+                      "iterations": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 3,
+                        "default": 1
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "positions",
+                      "indices"
                     ],
                     "additionalProperties": false
                   },
@@ -715,6 +1001,77 @@
       "type": "array",
       "items": {
         "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$",
+                "not": {
+                  "enum": [
+                    "prototype",
+                    "constructor",
+                    "__proto__"
+                  ]
+                }
+              },
+              "node": {
+                "type": "string",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$",
+                "not": {
+                  "enum": [
+                    "prototype",
+                    "constructor",
+                    "__proto__"
+                  ]
+                }
+              },
+              "type": {
+                "const": "deform"
+              },
+              "frequency": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 2
+              },
+              "phase": {
+                "type": "number",
+                "minimum": -6.284,
+                "maximum": 6.284,
+                "default": 0
+              },
+              "axis": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "amplitude": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.2
+              },
+              "wavelength": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 12
+              }
+            },
+            "required": [
+              "id",
+              "node",
+              "type",
+              "frequency",
+              "axis",
+              "amplitude",
+              "wavelength"
+            ],
+            "additionalProperties": false
+          },
           {
             "type": "object",
             "properties": {

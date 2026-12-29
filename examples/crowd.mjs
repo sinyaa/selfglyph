@@ -14,9 +14,10 @@ camera.position.set(0,0,9);scene.background=new T.Color('#12202B')
 const key=new T.DirectionalLight(0xffefd1,3.3),rim=new T.DirectionalLight(0x9edfff,3.3)
 key.position.set(3,4,3);rim.position.set(-3,1,-3)
 scene.add(key,rim,new T.HemisphereLight(0xfdf2eb,0x9da4cc,1.7))
+const forms=Object.values(examples)
 const list=[],start=performance.now()
 for(let i=0;i<n;i++){
-  const a=await createAvatar(Object.values(examples)[i%6],{quality})
+  const a=await createAvatar(forms[i%forms.length],{quality})
   const b=a.getBounds()
   a.object3D.position.set(i%cols*2-cols+1,rows-1-2*Math.floor(i/cols)-(b.bottom+b.top)/2,0)
   a.object3D.rotation.y=-.2

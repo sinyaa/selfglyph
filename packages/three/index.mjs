@@ -29,6 +29,35 @@ export async function safeAvatar(input,options={}){
   try{return await createAvatar(input,options)}
   catch{return compileAvatar(neutral(),{quality:'low',reducedMotion:options.reducedMotion})}
 }
+// Local travelling wave. The displacement is perpendicular to the phase axis,
+// so the inverse-transpose normal correction is a single shear. Equal points
+// stay joined even on split UV seams. Never edit a cached geometry.
+function deform(item,track,elapsed,amount){
+  const obj=item.obj,geo=obj.geometry
+  const {position,normal}=geo.attributes
+  const input=item.rest.attributes
+  if(!track){
+    if(!item.changed)return
+    position.copyArray(input.position.array);normal.copyArray(input.normal.array)
+    item.changed=false
+  }else{
+    item.changed=true
+    const {dir,side,frequency,phase,wavelength,amplitude}=track
+    const k=2*Math.PI/wavelength,offset=phase+2*Math.PI*frequency*elapsed
+    const a=amount*amplitude,p=new T.Vector3(),v=new T.Vector3()
+    for(let i=0;i<position.count;i++){
+      p.fromBufferAttribute(input.position,i)
+      v.fromBufferAttribute(input.normal,i)
+      const angle=p.dot(dir)*k+offset
+      p.addScaledVector(side,a*Math.sin(angle))
+      v.addScaledVector(dir,-v.dot(side)*a*k*Math.cos(angle)).normalize()
+      position.setXYZ(i,p.x,p.y,p.z)
+      normal.setXYZ(i,v.x,v.y,v.z)
+    }
+  }
+  position.needsUpdate=normal.needsUpdate=true
+  geo.computeBoundingBox();geo.computeBoundingSphere()
+}
 function build(doc,options,hash){
   const object3D=new T.Group()
   const b=budget(options.profile)
@@ -42,14 +71,14 @@ function build(doc,options,hash){
     const present=d.presentation
     const release=()=>{
       frame.removeFromParent()
-      for(const item of base)item.obj.material?.dispose()
+      for(const item of base){item.obj.material?.dispose();if(item.rest)item.obj.geometry.dispose()}
       resources.release()
     }
     try{
       frame.add(local)
       for(const n of d.nodes){
         const m=d.materials[n.material]
-        const obj=n.kind==='group'?new T.Group():new T.Mesh(resources.geos.get(n.id),new T.MeshStandardMaterial({...m,transparent:m.opacity<1,depthWrite:m.opacity===1,side:n.geometry.type==='mesh'?T.DoubleSide:T.FrontSide,forceSinglePass:true}))
+        const obj=n.kind==='group'?new T.Group():new T.Mesh(resources.geos.get(n.id),new T.MeshStandardMaterial({...m,transparent:m.opacity<1,depthWrite:m.opacity===1,side:['mesh','subdivision'].includes(n.geometry.type)?T.DoubleSide:T.FrontSide,forceSinglePass:true}))
         obj.name=n.id
         obj.position.fromArray(n.transform.position)
         obj.rotation.fromArray(n.transform.rotation)
@@ -77,6 +106,18 @@ function build(doc,options,hash){
       const target=Math.min(present.targetHeight,b.height)/Math.max(.0001,sz.y)
       const offset=Math.min(present.hoverHeight,b.height*.3)
       const tracks=new Map(d.animations.map(a=>[a.id,{...a,item:items.get(a.node),dir:a.axis?new T.Vector3(...a.axis):null}]))
+      const dynamic=new Set()
+      if(!options.reducedMotion)for(const a of tracks.values())if(a.type==='deform'){
+        const {item,dir}=a
+        if(!item.rest){
+          item.rest=item.obj.geometry
+          item.obj.geometry=item.rest.clone()
+          dynamic.add(item)
+        }
+        a.side=new T.Vector3(0,0,1)
+        if(Math.abs(dir.z)>.96)a.side.set(0,1,0)
+        a.side.cross(dir).normalize()
+      }
       const layers=new Map(states.map(s=>[s,(d.states[s]??[]).map(id=>tracks.get(id))]))
       let nChannels=0
       function layer(state,scale){
@@ -85,7 +126,8 @@ function build(doc,options,hash){
           const {item,dir}=a,obj=item.obj
           const w=a.type==='spin'?0:a.amplitude*scale*Math.sin(elapsed*a.frequency*2*Math.PI+a.phase)
           nChannels++
-          if(a.type==='pulse')obj.scale.copy(item.s).multiplyScalar(1+w)
+          if(a.type==='deform'){item.wave=a;item.amount=scale}
+          else if(a.type==='pulse')obj.scale.copy(item.s).multiplyScalar(1+w)
           else if(a.type==='glow')obj.material.emissiveIntensity=clamp(item.e+w,0,2)
           else if(a.type==='bob'||a.property==='translation')obj.position.copy(item.p).addScaledVector(dir,w)
           else obj.quaternion.copy(item.r).multiply(qRot.setFromAxisAngle(dir,a.type==='spin'?a.speed*elapsed*scale:w))
@@ -97,6 +139,7 @@ function build(doc,options,hash){
           obj.position.copy(p);obj.quaternion.copy(r);obj.scale.copy(s)
           if(obj.material)obj.material.emissiveIntensity=e
         }
+        for(const item of dynamic)item.wave=null
         nChannels=0
         let lift=0
         if(!options.reducedMotion){
@@ -109,6 +152,7 @@ function build(doc,options,hash){
           if(moving&&mode==='walk')lift=.035*Math.abs(Math.sin(elapsed*speed*5))
           if(moving&&mode==='roll')local.rotation.z=-elapsed*speed
         }
+        for(const item of dynamic)deform(item,item.wave,elapsed,item.amount)
         measure()
         // The horizontal diagonal also bounds the footprint after any host yaw.
         const bottom=clamp(offset+lift,0,b.height*.35)
