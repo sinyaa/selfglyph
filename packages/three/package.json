@@ -1,0 +1,35 @@
+{
+  "name": "@sinyaa/selfglyph-three",
+  "version": "1.0.0",
+  "description": "Bounded animated 3D forms for Three.js",
+  "type": "module",
+  "license": "MIT",
+  "main": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    }
+  },
+  "files": [
+    "*.mjs",
+    "*.d.ts",
+    "schema.json",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@sinyaa/selfglyph-core": "1.0.0"
+  },
+  "peerDependencies": {
+    "three": "0.188.x"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sinyaa/selfglyph.git",
+    "directory": "packages/three"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

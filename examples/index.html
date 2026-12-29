@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Selfglyph · Form studio</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","@sinyaa/selfglyph-three":"/packages/three/index.mjs","@sinyaa/selfglyph-core":"/packages/core/index.mjs","@sinyaa/selfglyph-viewer":"/packages/viewer/index.mjs"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1610px;background:#111519;color:#ece8dd;font:15px/1.5 system-ui;padding:0 4vw 26px}
+header,nav,.bar,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{height:90px;border-bottom:1px solid #384045}header svg{height:38px}header strong{font:30px Georgia}small,summary,footer,.k{font:12px monospace;letter-spacing:.08em;color:#a9bfbb}a{color:inherit}header small,.end{margin-left:auto}
+nav{margin:22px 0;gap:5px}button,select,a{font:inherit;color:inherit;border:1px solid #414b50;padding:8px 13px;border-radius:6px;background:transparent;cursor:pointer;text-decoration:none}option{background:#111519}button:hover,a:hover,button:focus-visible{border-color:#ddba84}button[aria-pressed=true],#apply{background:#e3c18e;color:#151a1f;border-color:#e3c18e}nav button{border-color:transparent}
+main{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(335px,1fr);gap:20px}section,aside{border:1px solid #384248;border-radius:12px;overflow:hidden}section{background:radial-gradient(ellipse at 50% 45%,#244145,#111c21 68%,#14181c);display:flex;flex-direction:column}aside{padding:19px;background:#191e23;display:flex;flex-direction:column;gap:14px}
+h1{font:44px Georgia;margin:0 0 6px}p{margin:0;color:#bbcac8}.title{padding:23px 26px 0}canvas{display:block;width:100%;height:clamp(315px,42vh,600px);cursor:grab}.base{padding:0 22px 20px;margin-top:auto}.base .bar{gap:6px}.base button{font-size:13px;padding:6px 9px}
+footer{justify-content:space-between;border-bottom:1px solid #425051;padding-bottom:15px;margin:4px 0 14px}
+textarea{width:100%;background:#101619;color:#c0e3db;font:13px/1.65 monospace;resize:vertical;flex:1;min-height:300px;tab-size:2;border:1px solid #364349;border-radius:6px;padding:15px}output{color:#9de4c7;white-space:pre-line;font:13px/1.45 monospace;overflow-wrap:anywhere}output.bad{color:#ffb99e}.bar strong{font-weight:500}.k{margin-top:20px}button:focus-visible,canvas:focus-visible{outline:2px solid #bfeee1}
+@media(max-width:820px){main{grid-template-columns:1fr}header{height:70px}header small{display:none}body{padding:0 13px}nav{margin:12px 0}nav button{padding:7px}h1{font-size:36px}canvas{height:310px}footer{font:11px monospace}}
+</style></head><body>
+<header><svg viewBox="0 0 40 40" fill="none" stroke="#e3c18e" stroke-width="1.4" aria-hidden="true"><path d="M20 1 36 11V29L20 39 4 29V11Z M4 11 20 20 36 11 M20 20V39 M20 1 10 15 20 30 30 15Z"/></svg><strong>Selfglyph</strong><small>FORM STUDIO &nbsp; / &nbsp; V1.0</small><a class="end" href="/examples/crowd.html">Crowd study ↗</a></header>
+<nav id="examples" aria-label="Examples"></nav>
+<main><section><div class="title"><h1></h1><p></p></div><canvas></canvas>
+<div class="base"><footer><span>DRAG TO ORBIT</span><span id="info"></span></footer><div class="bar" id="modes"></div></div></section>
+<aside><div class="bar"><strong>Definition</strong><button class="end" id="reset">Reset</button><select title="Quality" aria-label="Quality"><option>high</option><option>medium</option><option>low</option></select></div>
+<textarea aria-label="Avatar JSON" spellcheck="false" maxlength="131072"></textarea><output role="status"></output><div class="bar"><button id="apply">Validate &amp; view</button><button id="copy">Copy JSON</button><button id="save">Download</button></div></aside></main>
+<div class="k">LOCAL PREVIEW &nbsp; · &nbsp; Only validated, normalized JSON is exported.</div><script type="module" src="/examples/studio.mjs"></script></body></html>

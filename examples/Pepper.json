@@ -1,0 +1,163 @@
+{
+  "format": "synthform",
+  "version": "1.0.0",
+  "name": "Pepper",
+  "description": "A crystalline mind with two orbits of curiosity.",
+  "seed": 42,
+  "presentation": {
+    "targetHeight": 1.5,
+    "locomotion": "hover",
+    "hoverHeight": 0.22,
+    "nameplateOffset": 0.18
+  },
+  "materials": {
+    "crystal": {
+      "color": "#A78BFA",
+      "metalness": 0.35,
+      "roughness": 0.2,
+      "emissive": "#6644CC",
+      "emissiveIntensity": 0.45
+    },
+    "gold": {
+      "color": "#E8C477",
+      "metalness": 0.85,
+      "roughness": 0.26
+    }
+  },
+  "nodes": [
+    {
+      "id": "assembly",
+      "kind": "group"
+    },
+    {
+      "id": "core",
+      "parent": "assembly",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.45,
+        "detail": 1
+      },
+      "material": "crystal",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "orbit-a",
+      "parent": "assembly",
+      "kind": "mesh",
+      "geometry": {
+        "type": "torus",
+        "radius": 0.7,
+        "tube": 0.025,
+        "radialSegments": 8,
+        "tubularSegments": 48
+      },
+      "material": "gold",
+      "transform": {
+        "rotation": [
+          0.5,
+          0,
+          0.25
+        ]
+      }
+    },
+    {
+      "id": "orbit-b",
+      "parent": "assembly",
+      "kind": "mesh",
+      "geometry": {
+        "type": "torus",
+        "radius": 0.78,
+        "tube": 0.018,
+        "radialSegments": 8,
+        "tubularSegments": 48
+      },
+      "material": "gold",
+      "transform": {
+        "rotation": [
+          1.2,
+          0.8,
+          0
+        ]
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "orbit-spin",
+      "node": "orbit-a",
+      "type": "spin",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "speed": 0.4
+    },
+    {
+      "id": "counter-spin",
+      "node": "orbit-b",
+      "type": "spin",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "speed": -0.25
+    },
+    {
+      "id": "breathe",
+      "node": "core",
+      "type": "pulse",
+      "amplitude": 0.025,
+      "frequency": 0.35
+    },
+    {
+      "id": "speak-glow",
+      "node": "core",
+      "type": "glow",
+      "amplitude": 0.6,
+      "frequency": 2
+    },
+    {
+      "id": "think-spin",
+      "node": "assembly",
+      "type": "spin",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "speed": 0.7
+    },
+    {
+      "id": "greet",
+      "node": "core",
+      "type": "pulse",
+      "amplitude": 0.18,
+      "frequency": 1.5
+    }
+  ],
+  "states": {
+    "idle": [
+      "orbit-spin",
+      "counter-spin",
+      "breathe"
+    ],
+    "speaking": [
+      "speak-glow"
+    ],
+    "thinking": [
+      "think-spin"
+    ],
+    "greeting": [
+      "greet"
+    ]
+  }
+}

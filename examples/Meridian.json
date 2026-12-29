@@ -1,0 +1,508 @@
+{
+  "format": "selfglyph",
+  "version": "1.0.0",
+  "name": "Meridian",
+  "description": "A brass navigational instrument guided by an internal tide.",
+  "presentation": {
+    "locomotion": "roll",
+    "hoverHeight": 0.14
+  },
+  "materials": {
+    "gold": {
+      "color": "#E9B968",
+      "metalness": 0.68,
+      "roughness": 0.32
+    },
+    "ink": {
+      "color": "#18273D",
+      "metalness": 0.42,
+      "roughness": 0.32
+    },
+    "jade": {
+      "color": "#63F7D5",
+      "emissive": "#63F7D5",
+      "emissiveIntensity": 0.48,
+      "roughness": 0.27
+    },
+    "steel": {
+      "color": "#91ADCD",
+      "metalness": 0.68,
+      "roughness": 0.32
+    }
+  },
+  "nodes": [
+    {
+      "id": "wheel",
+      "kind": "mesh",
+      "geometry": {
+        "type": "torus",
+        "radius": 0.78,
+        "tube": 0.052,
+        "radialSegments": 6,
+        "tubularSegments": 28
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "rim",
+      "kind": "mesh",
+      "geometry": {
+        "type": "torus",
+        "radius": 0.65,
+        "tube": 0.022,
+        "radialSegments": 6,
+        "tubularSegments": 28
+      },
+      "material": "steel",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "gimbal",
+      "kind": "mesh",
+      "geometry": {
+        "type": "torus",
+        "radius": 0.54,
+        "tube": 0.04,
+        "radialSegments": 6,
+        "tubularSegments": 28
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0.77,
+          0.24
+        ]
+      }
+    },
+    {
+      "id": "inner",
+      "kind": "mesh",
+      "geometry": {
+        "type": "torus",
+        "radius": 0.42,
+        "tube": 0.042,
+        "radialSegments": 6,
+        "tubularSegments": 28
+      },
+      "material": "jade",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0.77,
+          0.21,
+          0
+        ]
+      }
+    },
+    {
+      "id": "hub",
+      "kind": "mesh",
+      "geometry": {
+        "type": "cylinder",
+        "radiusTop": 0.2,
+        "radiusBottom": 0.26,
+        "height": 0.28
+      },
+      "material": "ink",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          1.571,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lens",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.155,
+        "detail": 1
+      },
+      "material": "jade",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0.15
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "dial0",
+      "kind": "mesh",
+      "geometry": {
+        "type": "box",
+        "width": 0.048,
+        "height": 0.26,
+        "depth": 0.11
+      },
+      "material": "steel",
+      "transform": {
+        "position": [
+          0,
+          0.715,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "dial1",
+      "kind": "mesh",
+      "geometry": {
+        "type": "box",
+        "width": 0.048,
+        "height": 0.14,
+        "depth": 0.11
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          0.35749999999999993,
+          0.6192081637058736,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.5235987755982988
+        ]
+      }
+    },
+    {
+      "id": "dial2",
+      "kind": "mesh",
+      "geometry": {
+        "type": "box",
+        "width": 0.048,
+        "height": 0.14,
+        "depth": 0.11
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          0.6192081637058736,
+          0.35750000000000004,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -1.0471975511965976
+        ]
+      }
+    },
+    {
+      "id": "dial3",
+      "kind": "mesh",
+      "geometry": {
+        "type": "box",
+        "width": 0.048,
+        "height": 0.26,
+        "depth": 0.11
+      },
+      "material": "steel",
+      "transform": {
+        "position": [
+          0.715,
+          4.378112306951787e-17,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -1.5707963267948966
+        ]
+      }
+    },
+    {
+      "id": "dial4",
+      "kind": "mesh",
+      "geometry": {
+        "type": "box",
+        "width": 0.048,
+        "height": 0.14,
+        "depth": 0.11
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          0.6192081637058736,
+          -0.3574999999999998,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -2.0943951023931953
+        ]
+      }
+    },
+    {
+      "id": "dial5",
+      "kind": "mesh",
+      "geometry": {
+        "type": "box",
+        "width": 0.048,
+        "height": 0.14,
+        "depth": 0.11
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          0.35749999999999993,
+          -0.6192081637058736,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -2.6179938779914944
+        ]
+      }
+    },
+    {
+      "id": "dial6",
+      "kind": "mesh",
+      "geometry": {
+        "type": "box",
+        "width": 0.048,
+        "height": 0.26,
+        "depth": 0.11
+      },
+      "material": "steel",
+      "transform": {
+        "position": [
+          8.756224613903575e-17,
+          -0.715,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -3.141592653589793
+        ]
+      }
+    },
+    {
+      "id": "dial7",
+      "kind": "mesh",
+      "geometry": {
+        "type": "box",
+        "width": 0.048,
+        "height": 0.14,
+        "depth": 0.11
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          -0.35749999999999976,
+          -0.6192081637058737,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -3.665191429188092
+        ]
+      }
+    },
+    {
+      "id": "dial8",
+      "kind": "mesh",
+      "geometry": {
+        "type": "box",
+        "width": 0.048,
+        "height": 0.14,
+        "depth": 0.11
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          -0.6192081637058735,
+          -0.3575000000000003,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -4.1887902047863905
+        ]
+      }
+    },
+    {
+      "id": "dial9",
+      "kind": "mesh",
+      "geometry": {
+        "type": "box",
+        "width": 0.048,
+        "height": 0.26,
+        "depth": 0.11
+      },
+      "material": "steel",
+      "transform": {
+        "position": [
+          -0.715,
+          -1.3134336920855362e-16,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -4.71238898038469
+        ]
+      }
+    },
+    {
+      "id": "dial10",
+      "kind": "mesh",
+      "geometry": {
+        "type": "box",
+        "width": 0.048,
+        "height": 0.14,
+        "depth": 0.11
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          -0.6192081637058736,
+          0.35750000000000004,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -5.235987755982989
+        ]
+      }
+    },
+    {
+      "id": "dial11",
+      "kind": "mesh",
+      "geometry": {
+        "type": "box",
+        "width": 0.048,
+        "height": 0.14,
+        "depth": 0.11
+      },
+      "material": "gold",
+      "transform": {
+        "position": [
+          -0.3575000000000003,
+          0.6192081637058734,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -5.759586531581287
+        ]
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "idle-gimbal",
+      "node": "gimbal",
+      "type": "spin",
+      "speed": 0.46,
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "speaking-inner",
+      "node": "inner",
+      "type": "spin",
+      "speed": 2,
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "thinking-wheel",
+      "node": "wheel",
+      "type": "spin",
+      "speed": 1.1,
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "greeting-lens",
+      "node": "lens",
+      "type": "pulse",
+      "amplitude": 0.2,
+      "frequency": 1
+    }
+  ],
+  "states": {
+    "idle": [
+      "idle-gimbal"
+    ],
+    "speaking": [
+      "speaking-inner"
+    ],
+    "thinking": [
+      "thinking-wheel"
+    ],
+    "greeting": [
+      "greeting-lens"
+    ]
+  }
+}

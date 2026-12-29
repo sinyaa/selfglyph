@@ -1,0 +1,663 @@
+{
+  "format": "selfglyph",
+  "version": "1.0.0",
+  "name": "Moss",
+  "description": "A walking orchard carrying a small constellation of fruit.",
+  "presentation": {
+    "locomotion": "walk",
+    "hoverHeight": 0
+  },
+  "materials": {
+    "bark": {
+      "color": "#A75938",
+      "metalness": 0.14,
+      "roughness": 0.32
+    },
+    "a": {
+      "color": "#259A73",
+      "metalness": 0.17,
+      "roughness": 0.32
+    },
+    "b": {
+      "color": "#91C952",
+      "metalness": 0.19,
+      "roughness": 0.32
+    },
+    "sun": {
+      "color": "#FFF395",
+      "emissive": "#FFF395",
+      "emissiveIntensity": 0.48,
+      "roughness": 0.27
+    }
+  },
+  "nodes": [
+    {
+      "id": "trunk",
+      "kind": "mesh",
+      "geometry": {
+        "type": "tube",
+        "points": [
+          [
+            0,
+            -0.4,
+            0
+          ],
+          [
+            -0.14,
+            0.04,
+            0
+          ],
+          [
+            0.09,
+            0.47,
+            0
+          ],
+          [
+            0,
+            0.96,
+            0
+          ]
+        ],
+        "radius": 0.105,
+        "radialSegments": 5,
+        "tubularSegments": 14
+      },
+      "material": "bark",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "foot0",
+      "kind": "mesh",
+      "geometry": {
+        "type": "capsule",
+        "length": 0.21,
+        "radius": 0.122
+      },
+      "material": "bark",
+      "transform": {
+        "position": [
+          -0.145,
+          -0.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.52
+        ]
+      }
+    },
+    {
+      "id": "root0",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.155,
+        "detail": 1
+      },
+      "material": "a",
+      "transform": {
+        "position": [
+          -0.24,
+          -0.71,
+          0.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "foot1",
+      "kind": "mesh",
+      "geometry": {
+        "type": "capsule",
+        "length": 0.21,
+        "radius": 0.122
+      },
+      "material": "bark",
+      "transform": {
+        "position": [
+          0.145,
+          -0.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.52
+        ]
+      }
+    },
+    {
+      "id": "root1",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.155,
+        "detail": 1
+      },
+      "material": "a",
+      "transform": {
+        "position": [
+          0.24,
+          -0.71,
+          0.04
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "branch0",
+      "kind": "mesh",
+      "geometry": {
+        "type": "tube",
+        "points": [
+          [
+            0,
+            0.19,
+            0
+          ],
+          [
+            -0.49608,
+            0.319,
+            -0.155
+          ],
+          [
+            -0.636,
+            0.55,
+            -0.155
+          ]
+        ],
+        "radius": 0.044,
+        "radialSegments": 5,
+        "tubularSegments": 14
+      },
+      "material": "bark",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "bud0",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.23,
+        "detail": 1
+      },
+      "material": "b",
+      "transform": {
+        "position": [
+          -0.636,
+          0.55,
+          -0.155
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "fruit0",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.082,
+        "detail": 1
+      },
+      "material": "sun",
+      "transform": {
+        "position": [
+          -0.636,
+          0.41000000000000003,
+          0.024999999999999994
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "branch1",
+      "kind": "mesh",
+      "geometry": {
+        "type": "tube",
+        "points": [
+          [
+            0,
+            0.19,
+            0
+          ],
+          [
+            -0.24804,
+            0.5394,
+            0.155
+          ],
+          [
+            -0.318,
+            0.93,
+            0.155
+          ]
+        ],
+        "radius": 0.044,
+        "radialSegments": 5,
+        "tubularSegments": 14
+      },
+      "material": "bark",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "bud1",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.27,
+        "detail": 1
+      },
+      "material": "a",
+      "transform": {
+        "position": [
+          -0.318,
+          0.93,
+          0.155
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "fruit1",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.082,
+        "detail": 1
+      },
+      "material": "sun",
+      "transform": {
+        "position": [
+          -0.318,
+          0.79,
+          0.33499999999999996
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "branch2",
+      "kind": "mesh",
+      "geometry": {
+        "type": "tube",
+        "points": [
+          [
+            0,
+            0.19,
+            0
+          ],
+          [
+            0,
+            0.609,
+            -0.155
+          ],
+          [
+            0,
+            1.05,
+            -0.155
+          ]
+        ],
+        "radius": 0.044,
+        "radialSegments": 5,
+        "tubularSegments": 14
+      },
+      "material": "bark",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "bud2",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.23,
+        "detail": 1
+      },
+      "material": "b",
+      "transform": {
+        "position": [
+          0,
+          1.05,
+          -0.155
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "fruit2",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.082,
+        "detail": 1
+      },
+      "material": "sun",
+      "transform": {
+        "position": [
+          0,
+          0.91,
+          0.024999999999999994
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "branch3",
+      "kind": "mesh",
+      "geometry": {
+        "type": "tube",
+        "points": [
+          [
+            0,
+            0.19,
+            0
+          ],
+          [
+            0.24804,
+            0.5394,
+            0.155
+          ],
+          [
+            0.318,
+            0.93,
+            0.155
+          ]
+        ],
+        "radius": 0.044,
+        "radialSegments": 5,
+        "tubularSegments": 14
+      },
+      "material": "bark",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "bud3",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.27,
+        "detail": 1
+      },
+      "material": "a",
+      "transform": {
+        "position": [
+          0.318,
+          0.93,
+          0.155
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "fruit3",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.082,
+        "detail": 1
+      },
+      "material": "sun",
+      "transform": {
+        "position": [
+          0.318,
+          0.79,
+          0.33499999999999996
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "branch4",
+      "kind": "mesh",
+      "geometry": {
+        "type": "tube",
+        "points": [
+          [
+            0,
+            0.19,
+            0
+          ],
+          [
+            0.49608,
+            0.319,
+            -0.155
+          ],
+          [
+            0.636,
+            0.55,
+            -0.155
+          ]
+        ],
+        "radius": 0.044,
+        "radialSegments": 5,
+        "tubularSegments": 14
+      },
+      "material": "bark",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "bud4",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.23,
+        "detail": 1
+      },
+      "material": "b",
+      "transform": {
+        "position": [
+          0.636,
+          0.55,
+          -0.155
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "fruit4",
+      "kind": "mesh",
+      "geometry": {
+        "type": "icosahedron",
+        "radius": 0.082,
+        "detail": 1
+      },
+      "material": "sun",
+      "transform": {
+        "position": [
+          0.636,
+          0.41000000000000003,
+          0.024999999999999994
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "idle-bud2",
+      "node": "bud2",
+      "type": "pulse",
+      "amplitude": 0.1,
+      "frequency": 0.38
+    },
+    {
+      "id": "speaking-fruit2",
+      "node": "fruit2",
+      "type": "glow",
+      "amplitude": 0.76,
+      "frequency": 1.5
+    },
+    {
+      "id": "speaking-fruit0",
+      "node": "fruit0",
+      "type": "pulse",
+      "amplitude": 0.18,
+      "frequency": 1.2
+    },
+    {
+      "id": "moving-foot0",
+      "node": "foot0",
+      "type": "sway",
+      "amplitude": 0.5,
+      "frequency": 1.8,
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "moving-foot1",
+      "node": "foot1",
+      "type": "sway",
+      "amplitude": 0.4,
+      "frequency": 1.6,
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "greeting-bud3",
+      "node": "bud3",
+      "type": "bob",
+      "amplitude": 0.14,
+      "frequency": 1,
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "states": {
+    "idle": [
+      "idle-bud2"
+    ],
+    "speaking": [
+      "speaking-fruit2",
+      "speaking-fruit0"
+    ],
+    "moving": [
+      "moving-foot0",
+      "moving-foot1"
+    ],
+    "greeting": [
+      "greeting-bud3"
+    ]
+  }
+}
