@@ -1,6 +1,6 @@
 {
   "name": "@sinyaa/selfglyph-core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Portable avatar documents, validation, budgets and examples",
   "type": "module",
   "license": "MIT",

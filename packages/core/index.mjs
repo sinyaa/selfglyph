@@ -1,8 +1,10 @@
+import {metasurface} from './field.mjs'
+export {metasurface}
 import {schema,geometryTypes,channels,states,locomotion} from './schema.mjs'
 export {schema,geometryTypes,channels,states,locomotion}
-export const version='1.0.0'
+export const version='1.1.0'
 export const limits=Object.freeze({bytes:131072,nodes:64,depth:8,materials:16,channels:32,triangles:20000,vertices:20000,draws:32,transparent:4,width:1.8,height:2.4})
-export const capabilities={format:'selfglyph',formatVersion:version,alsoAccepts:['synthform'],geometryTypes,channels,states,locomotion,limits,qualities:{low:2000,medium:8000,high:20000},export:['json']}
+export const capabilities={format:'selfglyph',formatVersion:version,versions:['1.0.0',version],alsoAccepts:['synthform'],geometryTypes,channels,states,locomotion,limits,qualities:{low:2000,medium:8000,high:20000},export:['json']}
 export function budget(profile){
   const b={...limits}
   if(profile && typeof profile==='object')for(const k of Object.keys(b)){
@@ -48,7 +50,7 @@ function check(s,v,p){
     return check(variant,v,p)
   }
   if(own(s,'const')&&s.const!==v)error(p,'Expected '+s.const,p==='/version'?'UNSUPPORTED_VERSION':'INVALID_FIELD')
-  if(s.enum&&!s.enum.includes(v)||s.not?.enum?.includes(v))error(p,'Unsupported value.')
+  if(s.enum&&!s.enum.includes(v)||s.not?.enum?.includes(v))error(p,'Unsupported value.',p==='/version'?'UNSUPPORTED_VERSION':'INVALID_FIELD')
   if(s.type==='object'){
     if(!v||typeof v!=='object'||Array.isArray(v))error(p,'Expected object.')
     const fields=s.properties??{},keys=Object.keys(v),out={}
@@ -95,10 +97,47 @@ function contour(points,p){
     }
   }
 }
+export function sweepSegments(g){
+  const [radial,length]=({low:[8,16],medium:[12,32],high:[20,56]})[g.smoothness??'medium']
+  return [g.radialSegments??radial,g.tubularSegments??Math.max(length,g.path.length-1)]
+}
+function loopCount(geometry,p){
+  const {positions,indices,iterations}=geometry
+  const edges=new Map(),boundary=new Map()
+  for(let k=0;k<indices.length;k++){
+    const a=indices[k],b=indices[k%3===2?k-2:k+1],key=Math.min(a,b)*20000+Math.max(a,b)
+    const old=edges.get(key)
+    if(old===null||old?.[0]===a)error(p+'/indices/'+k,'Use an oriented manifold triangle mesh.')
+    edges.set(key,old?null:[a,b])
+  }
+  for(const edge of edges.values())if(edge)for(const v of edge)boundary.set(v,(boundary.get(v)??0)+1)
+  for(const n of boundary.values())if(n!==2)error(p+'/indices','Boundary must form simple loops.')
+  let v=positions.length/3,e=edges.size,f=indices.length/3
+  for(let i=0;i<iterations;i++){v+=e;e=e*2+3*f;f*=4}
+  return [f,v]
+}
 export function estimate(g,p=''){
   const {radialSegments:r,tubularSegments:t,widthSegments:w,heightSegments:h,positions:a,indices:b,points}=g
   switch(g.type){
-    case 'box':return [12,24]
+    case 'box':{
+      if(!g.bevel)return [12,24]
+      if(2*g.bevel.radius>=Math.min(g.width,g.height,g.depth))error(p+'/bevel/radius','Keep bevel smaller than half the shortest side.')
+      const n=2*g.bevel.segments+1
+      return [12*n*n,6*(n+1)**2]
+    }
+    case 'sweep':{
+      const [radial,slices]=sweepSegments(g)
+      if(g.width.length!==g.path.length)error(p+'/width','Provide one width per path point.')
+      if(g.thickness&&g.thickness.length!==g.path.length)error(p+'/thickness','Provide one thickness per path point.')
+      if(g.thickness&&g.profile==='circle')error(p+'/thickness','Use ellipse for variable thickness.')
+      for(let i=1;i<g.path.length;i++)if(Math.hypot(...diff(g.path[i],g.path[i-1]))<.0001)error(p+'/path/'+i,'Sweep segment too short.')
+      return [2*radial*(slices+1),radial*(slices+3)+2]
+    }
+    case 'metaball':{
+      const mesh=metasurface(g)
+      if(!mesh.indices.length)error(p+'/balls','Empty field. Bring the balls closer together or increase their radii.')
+      return [mesh.indices.length/3,mesh.positions.length/3]
+    }
     case 'sphere':return [2*w*(h-1),(w+1)*(h+1)]
     case 'cone':return [2*r,4*r+3]
     case 'cylinder':
@@ -118,10 +157,14 @@ export function estimate(g,p=''){
     case 'torus':return [2*r*t,(r+1)*(t+1)]
     case 'extrude':{
       contour(points,p+'/points')
-      const n=4*points.length-4
+      if(g.bevel){
+        const shortest=Math.min(...points.map((v,i)=>Math.hypot(...diff(v,points[(i+1)%points.length]))))
+        if(g.bevel.radius*2>=Math.min(g.depth,shortest))error(p+'/bevel/radius','Bevel too large for this contour or depth.')
+      }
+      const n=4*points.length-4+4*points.length*(g.bevel?.segments??0)
       return [n,n*3]
     }
-    case 'mesh':{
+    case 'subdivision':case 'mesh':{
       if(a.length%3||b.length%3)error(p,'Positions and indices must be complete triples.')
       if(g.normals&&g.normals.length!==a.length)error(p+'/normals','Supply three values per vertex.')
       if(g.uvs&&g.uvs.length*3!==a.length*2)error(p+'/uvs','Supply two values per vertex.')
@@ -133,12 +176,16 @@ export function estimate(g,p=''){
         const o=pos(i)
         if(Math.hypot(...cross(diff(pos(i+1),o),diff(pos(i+2),o)))<1e-10)error(p+'/indices/'+i,'Zero-area triangle.')
       }
-      return [b.length/3,a.length/3]
+      return g.type==='subdivision'?loopCount(g,p):[b.length/3,a.length/3]
     }
   }
 }
 function semantics(d,b){
+  const lod=d.presentation.lod
+  if(lod&&d.version==='1.0.0')error('/presentation/lod','Use version 1.1.0 for detail targets.','UNSUPPORTED_VERSION')
+  if(lod&&lod.low>lod.medium)error('/presentation/lod/low','Low must not exceed medium.')
   const ids=new Map(),anim=new Set(),warnings=[]
+  let fieldCount=0
   const usage={triangles:0,vertices:0,draws:0,transparent:0}
   cap('/nodes',d.nodes.length,b.nodes,'Nodes')
   cap('/materials',Object.keys(d.materials).length,b.materials,'Materials')
@@ -158,6 +205,8 @@ function semantics(d,b){
     if(!own(d.materials,n.material))error(p+'/material','Unknown material.')
     if(d.materials[n.material].opacity<1)cap(p,++usage.transparent,b.transparent,'Transparent meshes')
     cap(p,++usage.draws,b.draws,'Draw calls')
+    if(d.version==='1.0.0'&&(n.geometry.bevel||['sweep','subdivision','metaball'].includes(n.geometry.type)))error(p+'/geometry','Use version 1.1.0 for this surface.','UNSUPPORTED_VERSION')
+    if(n.geometry.type==='metaball')cap(p+'/geometry',++fieldCount,4,'Metaball fields')
     const [triangles,vertices]=estimate(n.geometry,p+'/geometry')
     cap(p+'/geometry',usage.triangles+=triangles,b.triangles,'Triangles')
     cap(p+'/geometry',usage.vertices+=vertices,b.vertices,'Vertices')
@@ -168,6 +217,10 @@ function semantics(d,b){
     if(anim.has(a.id))error(p+'/id','Duplicate animation ID.')
     anim.add(a.id)
     if(!ids.has(a.node))error(p+'/node','Unknown node.')
+    if(a.type==='deform'){
+      if(d.version==='1.0.0')error(p+'/type','Use version 1.1.0 for deform.','UNSUPPORTED_VERSION')
+      if(ids.get(a.node).kind!=='mesh')error(p+'/node','Deform requires a mesh.')
+    }
     if(a.type==='glow'&&ids.get(a.node).kind!=='mesh')error(p+'/node','Glow requires a mesh.')
     if(a.axis){
       const length=Math.hypot(...a.axis)
@@ -197,7 +250,7 @@ export function validateAvatar(input,options={}){
     normalized.format='selfglyph'
     const result=semantics(normalized,b)
     size(JSON.stringify(normalized),b)
-    return {ok:true,formatVersion:version,normalized,...result}
+    return {ok:true,formatVersion:normalized.version,normalized,...result}
   }catch(e){
     return {ok:false,formatVersion:version,warnings:[],errors:[typeof e?.path==='string'?e:{code:'INVALID_JSON',path:'',message:'Expected a finite JSON document.'}]}
   }
